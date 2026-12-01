@@ -27,7 +27,7 @@ watch(focused, async (isFocused) => {
 
 <template>
     <div>
-        <template v-if="followingStore.loading">
+        <template v-if="!followingStore.loading">
             <Categories />
             <FavouriteStreams />
             <NonFavouriteStreams />
