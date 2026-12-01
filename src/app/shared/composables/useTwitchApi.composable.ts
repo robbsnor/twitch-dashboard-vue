@@ -230,8 +230,14 @@ export function useTwitchApi() {
                 let res = await _req();
 
                 if (res.status === 401) {
-                    await refreshTokens();
-                    res = await _req();
+                    try {
+                        await refreshTokens();
+                        res = await _req();
+                    } catch (error) {
+                        console.log('err');
+                        console.log(error);
+                        await authStore.signOut();
+                    }
                 }
 
                 if (!res.ok) {
