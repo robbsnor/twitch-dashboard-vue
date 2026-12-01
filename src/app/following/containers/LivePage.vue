@@ -27,7 +27,7 @@ watch(focused, async (isFocused) => {
 
 <template>
     <div>
-        <template v-if="!followingStore.loading">
+        <template v-if="followingStore.loading">
             <Categories />
             <FavouriteStreams />
             <NonFavouriteStreams />
@@ -52,7 +52,7 @@ watch(focused, async (isFocused) => {
                     <Skeleton :style="{ width: `${NumberService.generateRandomNumber(60, 100)}%` }" class="mb-4" />
                     <Skeleton :style="{ width: `${NumberService.generateRandomNumber(40, 80)}%` }" class="mb-4" />
 
-                    <Skeleton class="h-auto aspect-video" />
+                    <Skeleton class="h-auto aspect-video -mx-4 md:mx-0" />
                 </div>
             </div>
         </Section>
