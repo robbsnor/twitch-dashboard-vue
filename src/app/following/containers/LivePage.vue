@@ -10,6 +10,7 @@ import ExploreCategory from '../components/ExploreCategory.vue';
 import NoResults from '../components/NoResults.vue';
 import { useFollowingStore } from '../stores/following.store';
 import { NumberService } from '@/app/shared/services/number.service';
+import Session from '@/app/shared/components/Session.vue';
 
 TitleService.setTitle('Live');
 const followingStore = useFollowingStore();
@@ -26,7 +27,7 @@ watch(focused, async (isFocused) => {
 </script>
 
 <template>
-    <div>
+    <Session>
         <template v-if="!followingStore.loading">
             <Categories />
             <FavouriteStreams />
@@ -56,5 +57,5 @@ watch(focused, async (isFocused) => {
                 </div>
             </div>
         </Section>
-    </div>
+    </Session>
 </template>
