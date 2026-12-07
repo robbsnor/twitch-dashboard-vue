@@ -6,6 +6,6 @@ const authStore = useAuthStore();
 
 <template>
     <template v-if="authStore.session">
-        <slote></slote>
+        <slot></slot>
     </template>
 </template>
