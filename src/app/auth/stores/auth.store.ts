@@ -53,6 +53,9 @@ export const useAuthStore = defineStore('auth', () => {
 
     const mirrorSession = () => {
         supabase.auth.onAuthStateChange((_event, newSession) => {
+            console.log('ses');
+            // console.log(typeof newSession);
+            console.log(newSession);
             if (!newSession) return;
 
             session.value = newSession;

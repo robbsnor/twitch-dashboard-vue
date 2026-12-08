@@ -5,7 +5,7 @@ const authStore = useAuthStore();
 </script>
 
 <template>
-    <template v-if="authStore.session">
+    <template v-if="authStore.session?.user">
         <slot></slot>
     </template>
 </template>
