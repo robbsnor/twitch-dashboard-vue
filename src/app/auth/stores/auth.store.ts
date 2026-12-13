@@ -58,7 +58,7 @@ export const useAuthStore = defineStore('auth', () => {
             console.log(newSession);
             if (!newSession?.user) return;
             session.value = newSession;
-            twitchUser.value = (newSession?.user.user_metadata as TwitchUserMetadata) ?? null;
+            twitchUser.value = (newSession.user.user_metadata as TwitchUserMetadata) ?? null;
             // provider tokens are only present right after the OAuth login/refresh
             if (newSession?.provider_token && newSession.provider_refresh_token) {
                 twitchAccessToken.value = newSession.provider_token;
